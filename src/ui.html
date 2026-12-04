@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Floating Teleprompter</title>
+<style>
+  :root {
+    --bg: rgba(14, 15, 19, 0.90);
+    --bar: rgba(24, 26, 32, 0.97);
+    --accent: #FFE01B;
+    --green: #22C55E;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --font-size: 34px;
+    --line-height: 1.58;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+    border-radius: 14px;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--bar);
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+    flex-wrap: wrap;
+    cursor: grab;
+  }
+  .toolbar:active { cursor: grabbing; }
+  .toolbar button, .toolbar input { cursor: pointer !important; }
+
+  .btn {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.15s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .btn:hover { background: rgba(255,255,255,0.18); }
+  .btn:active { transform: scale(0.96); }
+  .btn.voice { background: linear-gradient(135deg, #22C55E, #16A34A); color: #052E16; border-color: transparent; font-weight: 800; }
+  .btn.voice.listening { background: #EF4444; color: #FFFFFF; box-shadow: 0 0 16px rgba(239,68,68,0.5); }
+  .btn.primary { background: var(--accent); color: #0B0C0F; border-color: transparent; font-weight: 800; }
+  .btn.primary.playing { background: #F59E0B; color: #0B0C0F; }
+  .btn.active { background: rgba(34, 197, 94, 0.25); border-color: var(--green); color: #86EFAC; }
+  .btn.close-btn { margin-left: auto; background: rgba(239,68,68,0.2); color: #FCA5A5; border-color: rgba(239,68,68,0.3); padding: 5px 9px; }
+  .btn.close-btn:hover { background: rgba(239,68,68,0.45); color: #fff; }
+
+  .mic-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    transition: transform 0.08s linear;
+  }
+
+  .ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.05);
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .ctrl span.val { color: var(--accent); font-weight: 700; min-width: 30px; text-align: center; font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 64px; accent-color: var(--accent); }
+  #speedRange { width: 96px; }
+  .step-btn {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer !important;
+    padding: 0;
+  }
+  .step-btn:hover { background: rgba(255,224,27,0.28); color: var(--accent); border-color: rgba(255,224,27,0.5); }
+  .step-btn:active { transform: scale(0.92); }
+
+  .stage {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .guide-band {
+    position: absolute;
+    top: 44%;
+    left: 0; right: 0;
+    height: calc(var(--font-size) * var(--line-height) + 12px);
+    background: linear-gradient(90deg, rgba(255,224,27,0.13) 0%, rgba(255,224,27,0.04) 100%);
+    border-top: 1px solid rgba(255,224,27,0.38);
+    border-bottom: 1px solid rgba(255,224,27,0.18);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .guide-arrow {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 900;
+  }
+
+  .fade-top, .fade-bottom {
+    position: absolute;
+    left: 0; right: 0;
+    pointer-events: none;
+    z-index: 6;
+  }
+  .fade-top { top: 0; height: 18px; background: linear-gradient(to bottom, rgba(14,15,19,0.58), transparent); }
+  .fade-bottom { bottom: 0; height: 28px; background: linear-gradient(to top, rgba(14,15,19,0.88), transparent); }
+
+  #scroller {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    padding: 138px 38px 280px 38px;
+    scrollbar-width: none;
+  }
+  #scroller::-webkit-scrollbar { display: none; }
+  #scroller.mirror { transform: scaleX(-1); }
+
+  #scriptDisplay {
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #FFFFFF;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .ch {
+    cursor: pointer;
+    transition: color 0.16s ease, opacity 0.16s ease;
+    border-radius: 4px;
+  }
+  .ch.spoken {
+    color: #94A3B8;
+    opacity: 0.74;
+  }
+  .ch.current {
+    color: #FFE01B;
+    text-shadow: 0 0 14px rgba(255, 224, 27, 0.35);
+  }
+  .ch:hover {
+    background: rgba(255, 224, 27, 0.18);
+  }
+
+  #countdown {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 11, 14, 0.72);
+    font-size: 88px;
+    font-weight: 900;
+    color: var(--accent);
+    z-index: 20;
+  }
+
+  #editorOverlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(14, 15, 19, 0.98);
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    padding: 12px;
+    gap: 10px;
+  }
+  #editorOverlay textarea {
+    flex: 1;
+    background: #1B1D24;
+    color: #F8FAFC;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 16px;
+    line-height: 1.6;
+    font-family: "PingFang SC", -apple-system, sans-serif;
+    resize: none;
+    outline: none;
+    user-select: text;
+  }
+  .editor-actions { display: flex; justify-content: space-between; align-items: center; }
+
+  .hint {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 5px 12px;
+    background: rgba(0,0,0,0.34);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  #voiceStatus {
+    color: #86EFAC;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 68%;
+  }
+  .progress-bar { height: 3px; background: rgba(255,255,255,0.08); width: 100%; }
+  #progressFill { height: 100%; width: 0%; background: var(--accent); transition: width 0.08s linear; }
+</style>
+</head>
+<body>
+  <div class="toolbar" id="dragBar">
+    <button class="btn voice" id="voiceBtn" title="V 键开启/停止语音识别自动跟随">
+      <span class="mic-dot" id="micDot"></span>
+      <span id="voiceBtnLabel">🎙 语音跟随</span>
+    </button>
+    <button class="btn primary" id="playBtn" title="Space 匀速播放/暂停">▶ 匀速</button>
+    <button class="btn" id="resetBtn" title="R 回到顶部">↺ 顶部</button>
+
+    <div class="ctrl" title="↑ / ↓ 键每次 ±1 格微调（Shift+↑↓ ±5 格）">
+      <span>速度</span>
+      <button class="step-btn" id="speedDownBtn" title="减 1 格 (↓)">−</button>
+      <input type="range" id="speedRange" min="10" max="120" step="1" value="46" />
+      <button class="step-btn" id="speedUpBtn" title="加 1 格 (↑)">+</button>
+      <span class="val" id="speedVal">46</span>
+    </div>
+
+    <div class="ctrl" title="+ / - 键调字号">
+      <span>字号</span>
+      <input type="range" id="sizeRange" min="20" max="64" value="34" />
+      <span class="val" id="sizeVal">34px</span>
+    </div>
+
+    <div class="ctrl" title="悬浮窗透明度">
+      <span>透明</span>
+      <input type="range" id="alphaRange" min="40" max="100" value="92" />
+      <span class="val" id="alphaVal">92%</span>
+    </div>
+
+    <button class="btn" id="stealthBtn" title="开启后录屏/会议看不到提词器">👁 录屏隐藏</button>
+    <button class="btn" id="mirrorBtn" title="水平镜像">⇄ 镜像</button>
+    <button class="btn" id="editBtn" title="改词">✎ 改词</button>
+    <button class="btn close-btn" id="closeBtn" title="关闭">✕</button>
+  </div>
+
+  <div class="progress-bar"><div id="progressFill"></div></div>
+
+  <div class="stage">
+    <div class="guide-band"><span class="guide-arrow">▶</span></div>
+    <div class="fade-top"></div>
+    <div class="fade-bottom"></div>
+
+    <div id="scroller">
+      <div id="scriptDisplay"></div>
+    </div>
+
+    <div id="countdown">3</div>
+
+    <div id="editorOverlay">
+      <textarea id="scriptInput" placeholder="在这里粘贴或修改你的口播文案..."></textarea>
+      <div class="editor-actions">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn" id="pasteClipBtn">📋 粘贴剪贴板</button>
+          <button class="btn" id="autoWrapBtn" title="按标点和阅读节奏把长段落拆成短行">✨ 自动断行</button>
+          <button class="btn" id="clearEditBtn">清空</button>
+          <span style="font-size:12px;color:#94A3B8;">支持 ⌘V / ⌘A / ⌘Z · 保存时自动按短句断行</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" id="cancelEditBtn">取消</button>
+          <button class="btn primary" id="saveEditBtn">保存并应用</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint">
+    <span id="voiceStatus">点击「🎙 语音跟随」说哪滚哪 · 点任意文字可跳转定位 · V 语音 · Space 匀速 · R 回顶</span>
+    <span id="timeEst">0 字</span>
+  </div>
+
+<script>
+  const scroller = document.getElementById('scroller');
+  const scriptDisplay = document.getElementById('scriptDisplay');
+  const voiceBtn = document.getElementById('voiceBtn');
+  const voiceBtnLabel = document.getElementById('voiceBtnLabel');
+  const micDot = document.getElementById('micDot');
+  const voiceStatus = document.getElementById('voiceStatus');
+  const playBtn = document.getElementById('playBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const speedRange = document.getElementById('speedRange');
+  const speedVal = document.getElementById('speedVal');
+  const speedDownBtn = document.getElementById('speedDownBtn');
+  const speedUpBtn = document.getElementById('speedUpBtn');
+  const sizeRange = document.getElementById('sizeRange');
+  const sizeVal = document.getElementById('sizeVal');
+  const alphaRange = document.getElementById('alphaRange');
+  const alphaVal = document.getElementById('alphaVal');
+  const stealthBtn = document.getElementById('stealthBtn');
+  const mirrorBtn = document.getElementById('mirrorBtn');
+  const editBtn = document.getElementById('editBtn');
+  const closeBtn = document.getElementById('closeBtn');
+  const editorOverlay = document.getElementById('editorOverlay');
+  const scriptInput = document.getElementById('scriptInput');
+  const saveEditBtn = document.getElementById('saveEditBtn');
+  const cancelEditBtn = document.getElementById('cancelEditBtn');
+  const pasteClipBtn = document.getElementById('pasteClipBtn');
+  const autoWrapBtn = document.getElementById('autoWrapBtn');
+  const clearEditBtn = document.getElementById('clearEditBtn');
+  const countdownEl = document.getElementById('countdown');
+  const progressFill = document.getElementById('progressFill');
+  const timeEst = document.getElementById('timeEst');
+  const dragBar = document.getElementById('dragBar');
+
+  let playing = false;
+  let voiceActive = false;
+  let speedPxPerSec = 46;
+  let lastTs = null;
+  let scrollFloat = 0;
+  let targetScrollY = null;
+  let stealthOn = false;
+  let rawScriptText = '';
+
+  // Dual index for bulletproof Chinese+English mixed speech matching:
+  // allSpans[i] = every visible char/letter span
+  // hanChars[h] = Chinese/digit-only sequence (eliminates English-word ASR gaps during mixed speech)
+  // hanToSpan[h] = corresponding index in allSpans
+  let allSpans = [];
+  let hanChars = [];
+  let hanToSpan = [];
+  let cursorSpanIdx = 0;
+  let cursorHanIdx = 0;
+
+  function postNative(msg) {
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bridge) {
+      window.webkit.messageHandlers.bridge.postMessage(msg);
+    }
+  }
+
+  dragBar.addEventListener('mousedown', (e) => {
+    if (e.target.closest('button, input, .ctrl')) return;
+    postNative({ action: 'startDrag' });
+  });
+
+  function isMatchableChar(ch) {
+    return /[\u4e00-\u9fff0-9a-zA-Z]/.test(ch);
+  }
+  function isHanOrDigit(ch) {
+    return /[\u4e00-\u9fff0-9]/.test(ch);
+  }
+
+  // Convert Chinese numerals & strip English/punctuation for pure Han matching channel
+  function extractHan(str) {
+    const map = { '0':'零','1':'一','2':'二','3':'三','4':'四','5':'五','6':'六','7':'七','8':'八','9':'九' };
+    return (str || '')
+      .replace(/[0-9]/g, (d) => map[d] || d)
+      .replace(/两/g, '二')
+      .replace(/[^\u4e00-\u9fff]/g, '');
+  }
+
+  function renderScriptDOM(text) {
+    rawScriptText = text;
+    scriptDisplay.innerHTML = '';
+    allSpans = [];
+    hanChars = [];
+    hanToSpan = [];
+    cursorSpanIdx = 0;
+    cursorHanIdx = 0;
+
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === '\n') {
+        frag.appendChild(document.createTextNode('\n'));
+        continue;
+      }
+      if (isMatchableChar(ch)) {
+        const span = document.createElement('span');
+        span.className = 'ch';
+        span.textContent = ch;
+        const sIdx = allSpans.length;
+        span.addEventListener('click', () => jumpToSpan(sIdx, true));
+        allSpans.push(span);
+        if (isHanOrDigit(ch)) {
+          const normH = extractHan(ch);
+          if (normH) {
+            hanChars.push(normH);
+            hanToSpan.push(sIdx);
+          }
+        }
+        frag.appendChild(span);
+      } else {
+        const span = document.createElement('span');
+        span.textContent = ch;
+        frag.appendChild(span);
+      }
+    }
+    scriptDisplay.appendChild(frag);
+    updateEstimate();
+  }
+
+  function paintCursor(sIdx) {
+    const clamped = Math.max(0, Math.min(allSpans.length - 1, sIdx));
+    for (let i = 0; i < allSpans.length; i++) {
+      const el = allSpans[i];
+      if (i < clamped) {
+        el.className = 'ch spoken';
+      } else if (i >= clamped && i < clamped + 16) {
+        el.className = 'ch current';
+      } else {
+        el.className = 'ch';
+      }
+    }
+  }
+
+  function scrollCursorIntoGuide(sIdx) {
+    const el = allSpans[Math.max(0, Math.min(allSpans.length - 1, sIdx))];
+    if (!el) return;
+    // Keep ~46% top buffer so 2 full lines of already-spoken text stay clearly visible above the guide band!
+    const desired = Math.max(0, el.offsetTop - scroller.clientHeight * 0.46);
+    targetScrollY = desired;
+  }
+
+  function jumpToSpan(sIdx, doScroll) {
+    cursorSpanIdx = Math.max(0, Math.min(allSpans.length - 1, sIdx));
+    // Sync cursorHanIdx to nearest han position
+    let hFound = 0;
+    for (let h = 0; h < hanToSpan.length; h++) {
+      if (hanToSpan[h] <= cursorSpanIdx) hFound = h; else break;
+    }
+    cursorHanIdx = hFound;
+    paintCursor(cursorSpanIdx);
+    if (doScroll) scrollCursorIntoGuide(cursorSpanIdx);
+  }
+
+  function updateEstimate() {
+    const chars = hanChars.length || allSpans.length;
+    const secs = Math.max(1, Math.round(chars / 4.4));
+    const m = String(Math.floor(secs / 60)).padStart(2, '0');
+    const s = String(secs % 60).padStart(2, '0');
+    timeEst.textContent = `${chars} 字 · 约 ${m}:${s}`;
+  }
+
+  // Smart teleprompter auto-line-breaker: breaks long paragraphs into crisp 10-16 visual-char reading lines
+  // without splitting English words or leaving tiny 1-3 char orphan stubs!
+  function visualLen(s) {
+    let n = 0;
+    for (const ch of s) n += /[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(ch) ? 1 : 0.55;
+    return n;
+  }
+
+  function autoFormatLines(rawText, maxUnits = 15) {
+    const paragraphs = (rawText || '').replace(/\r\n/g, '\n').split(/\n\s*\n/);
+    const formattedParas = paragraphs.map((para) => {
+      // Preserve intentional short lines; only re-break long lines (> maxUnits + 2)
+      const inputLines = para.split('\n').map((l) => l.trim()).filter(Boolean);
+      const outLines = [];
+
+      for (const line of inputLines) {
+        if (visualLen(line) <= maxUnits + 2) {
+          outLines.push(line);
+          continue;
+        }
+        // Step 1: Split into clauses right after punctuation (keeping punctuation attached to clause)
+        const clauses = line.match(/[^。！？；，、：,.!?;:]+[。！？；，、：,.!?;:]*|[。！？；，、：,.!?;:]+/g) || [line];
+        let buf = '';
+        for (let i = 0; i < clauses.length; i++) {
+          let piece = clauses[i].trim();
+          if (!piece) continue;
+
+          // If a single unpunctuated piece is still way too long, break cleanly around maxUnits (never mid-English-word)
+          while (visualLen(piece) > maxUnits + 3) {
+            let cut = 0;
+            let acc = 0;
+            for (let k = 0; k < piece.length; k++) {
+              acc += /[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(piece[k]) ? 1 : 0.55;
+              if (acc >= maxUnits) { cut = k + 1; break; }
+            }
+            // Don't split inside an ASCII word
+            while (cut > 4 && cut < piece.length && /[a-zA-Z0-9._-]/.test(piece[cut - 1]) && /[a-zA-Z0-9._-]/.test(piece[cut])) {
+              cut--;
+            }
+            if (buf) { outLines.push(buf); buf = ''; }
+            outLines.push(piece.slice(0, cut).trim());
+            piece = piece.slice(cut).trim();
+          }
+
+          if (!buf) {
+            buf = piece;
+          } else if (visualLen(buf) + visualLen(piece) <= maxUnits + 1) {
+            // Merge short consecutive clauses so we don't get choppy 3-char lines
+            buf += piece;
+          } else {
+            // Flush current buffer unless piece is a tiny 1-3 char orphan
+            if (visualLen(piece) <= 3.5 && visualLen(buf) + visualLen(piece) <= maxUnits + 4) {
+              buf += piece;
+            } else {
+              outLines.push(buf);
+              buf = piece;
+            }
+          }
+          // Always break after strong sentence endings (。！？；!?)
+          if (/[。！？；!?]$/.test(buf) && visualLen(buf) >= 6) {
+            outLines.push(buf);
+            buf = '';
+          }
+        }
+        if (buf) outLines.push(buf);
+      }
+      return outLines.join('\n');
+    });
+    return formattedParas.filter(Boolean).join('\n\n');
+  }
+
+  window.loadScriptText = function(text) {
+    const clean = autoFormatLines(text);
+    renderScriptDOM(clean);
+    scriptInput.value = clean;
+    paintCursor(0);
+  };
+
+  function searchHanWindow(hanStr, spokenHan, winStart, winEnd, minRatio, tailLens) {
+    const sub = hanStr.slice(winStart, winEnd);
+    let bestScore = 0;
+    let bestEndHan = -1;
+
+    for (const tLen of tailLens) {
+      if (spokenHan.length < tLen) continue;
+      const tail = spokenHan.slice(-tLen);
+
+      for (let off = 0; off <= sub.length - 2; off++) {
+        // Quick anchor check: at least first or second char of tail must appear near off
+        if (sub[off] !== tail[0] && sub[off] !== tail[1]) continue;
+        let matched = 0;
+        let p = off;
+        let lastPos = off;
+        for (let k = 0; k < tail.length; k++) {
+          const found = sub.indexOf(tail[k], p);
+          if (found !== -1 && found - p <= 5) {
+            matched++;
+            p = found + 1;
+            lastPos = found;
+          }
+        }
+        const ratio = matched / tail.length;
+        if (ratio < minRatio) continue;
+        const absEnd = winStart + lastPos + 1;
+        const dist = Math.max(0, absEnd - cursorHanIdx);
+        const penalty = dist > 35 ? (dist - 35) * 0.003 : 0;
+        const score = ratio + (tLen * 0.02) - penalty;
+        if (score > bestScore) {
+          bestScore = score;
+          bestEndHan = absEnd;
+        }
+      }
+      if (bestEndHan !== -1 && bestScore >= 0.9) break;
+    }
+    return bestEndHan;
+  }
+
+  // Two-tier unbreakable Chinese-channel matcher (immune to English ASR typos & auto-recovers skips!)
+  function matchSpokenTail(rawTranscript) {
+    const spokenHan = extractHan(rawTranscript);
+    if (spokenHan.length < 3 || hanChars.length === 0) return;
+
+    const hanStr = hanChars.join('');
+
+    // Tier 1: Tight forward tracking window (+55 Chinese chars ahead, handles any English word seamlessly!)
+    let nextHan = searchHanWindow(
+      hanStr,
+      spokenHan,
+      Math.max(0, cursorHanIdx - 4),
+      Math.min(hanStr.length, cursorHanIdx + 55),
+      0.60,
+      [8, 6, 4]
+    );
+
+    // Tier 2: Auto-catchup recovery window (if user skipped a sentence or ASR lagged, recover cleanly!)
+    if (nextHan === -1 || nextHan <= cursorHanIdx) {
+      nextHan = searchHanWindow(
+        hanStr,
+        spokenHan,
+        Math.min(hanStr.length, cursorHanIdx + 35),
+        Math.min(hanStr.length, cursorHanIdx + 240),
+        0.78,
+        [9, 7, 5]
+      );
+    }
+
+    if (nextHan !== -1 && nextHan > cursorHanIdx) {
+      cursorHanIdx = Math.min(hanChars.length - 1, nextHan);
+      cursorSpanIdx = hanToSpan[cursorHanIdx] ?? cursorSpanIdx;
+      paintCursor(cursorSpanIdx);
+      scrollCursorIntoGuide(cursorSpanIdx);
+    }
+  }
+
+  window.onSpeechTranscript = function(rawTranscript) {
+    if (!voiceActive) return;
+    const preview = rawTranscript.length > 24 ? '…' + rawTranscript.slice(-24) : rawTranscript;
+    voiceStatus.textContent = `🎙 正在识别：${preview}`;
+    matchSpokenTail(rawTranscript);
+  };
+
+  window.onVoiceState = function(info) {
+    voiceActive = Boolean(info && info.active);
+    voiceBtn.classList.toggle('listening', voiceActive);
+    voiceBtnLabel.textContent = voiceActive ? '⏹ 停止跟随' : '🎙 语音跟随';
+    if (info && info.status) {
+      voiceStatus.textContent = (voiceActive ? '🟢 ' : 'ℹ️ ') + info.status;
+    }
+    if (voiceActive) {
+      setPlaying(false);
+      paintCursor(cursorSpanIdx);
+      scrollCursorIntoGuide(cursorSpanIdx);
+    } else {
+      micDot.style.transform = 'scale(1)';
+    }
+  };
+
+  window.onMicLevel = function(level) {
+    if (!voiceActive) return;
+    const s = 0.85 + Math.min(1.0, Number(level || 0)) * 0.85;
+    micDot.style.transform = `scale(${s.toFixed(2)})`;
+  };
+
+  function setPlaying(val) {
+    playing = val;
+    lastTs = null;
+    scrollFloat = scroller.scrollTop;
+    if (playing) targetScrollY = null;
+    playBtn.textContent = playing ? '⏸ 暂停' : '▶ 匀速';
+    playBtn.classList.toggle('playing', playing);
+  }
+
+  function toggleVoiceMode() {
+    if (!voiceActive) {
+      setPlaying(false);
+      voiceStatus.textContent = '⏳ 正在启动系统语音识别...';
+      postNative({ action: 'toggleVoice', value: true });
+    } else {
+      postNative({ action: 'toggleVoice', value: false });
+    }
+  }
+
+  function startWithCountdown() {
+    if (voiceActive) postNative({ action: 'toggleVoice', value: false });
+    if (playing) { setPlaying(false); return; }
+    if (scroller.scrollTop < 10) {
+      let n = 3;
+      countdownEl.style.display = 'flex';
+      countdownEl.textContent = n;
+      const timer = setInterval(() => {
+        n -= 1;
+        if (n <= 0) {
+          clearInterval(timer);
+          countdownEl.style.display = 'none';
+          setPlaying(true);
+        } else {
+          countdownEl.textContent = n;
+        }
+      }, 650);
+    } else {
+      setPlaying(true);
+    }
+  }
+
+  // Unified 60fps animation loop: handles BOTH buttery spring voice-follow AND classic constant-speed!
+  function tick(ts) {
+    if (playing) {
+      if (lastTs !== null) {
+        const dt = Math.min(0.1, (ts - lastTs) / 1000);
+        scrollFloat += speedPxPerSec * dt;
+        scroller.scrollTop = scrollFloat;
+        const maxScroll = scroller.scrollHeight - scroller.clientHeight;
+        if (maxScroll > 0 && scroller.scrollTop >= maxScroll - 2) setPlaying(false);
+      }
+      lastTs = ts;
+    } else if (targetScrollY !== null) {
+      // Smooth critically-damped lerp toward spoken line
+      const diff = targetScrollY - scroller.scrollTop;
+      if (Math.abs(diff) < 0.6) {
+        scroller.scrollTop = targetScrollY;
+        targetScrollY = null;
+      } else {
+        scroller.scrollTop += diff * 0.14;
+      }
+      scrollFloat = scroller.scrollTop;
+    }
+
+    const maxS = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+    progressFill.style.width = `${Math.min(100, (scroller.scrollTop / maxS) * 100)}%`;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  scroller.addEventListener('wheel', () => {
+    targetScrollY = null;
+    scrollFloat = scroller.scrollTop;
+  }, { passive: true });
+
+  voiceBtn.addEventListener('click', toggleVoiceMode);
+  playBtn.addEventListener('click', startWithCountdown);
+  resetBtn.addEventListener('click', () => {
+    setPlaying(false);
+    targetScrollY = 0;
+    scrollFloat = 0;
+    scroller.scrollTop = 0;
+    cursorSpanIdx = 0;
+    cursorHanIdx = 0;
+    paintCursor(0);
+  });
+
+  function setSpeed(v) {
+    speedPxPerSec = Math.max(10, Math.min(120, Math.round(Number(v))));
+    speedRange.value = speedPxPerSec;
+    speedVal.textContent = speedPxPerSec;
+    try { localStorage.setItem('tp_speed', String(speedPxPerSec)); } catch {}
+  }
+  speedRange.addEventListener('input', (e) => setSpeed(e.target.value));
+  speedDownBtn.addEventListener('click', () => setSpeed(speedPxPerSec - 1));
+  speedUpBtn.addEventListener('click', () => setSpeed(speedPxPerSec + 1));
+
+  function setFontSize(v) {
+    const px = Math.max(20, Math.min(64, Math.round(Number(v))));
+    sizeRange.value = px;
+    sizeVal.textContent = px + 'px';
+    document.documentElement.style.setProperty('--font-size', px + 'px');
+    try { localStorage.setItem('tp_size', String(px)); } catch {}
+  }
+  sizeRange.addEventListener('input', (e) => setFontSize(e.target.value));
+
+  // Restore last comfortable speed & font size automatically
+  try {
+    const savedSpeed = localStorage.getItem('tp_speed');
+    if (savedSpeed) setSpeed(Number(savedSpeed));
+    const savedSize = localStorage.getItem('tp_size');
+    if (savedSize) setFontSize(Number(savedSize));
+  } catch {}
+
+  alphaRange.addEventListener('input', (e) => {
+    const pct = Number(e.target.value);
+    alphaVal.textContent = pct + '%';
+    postNative({ action: 'setAlpha', value: pct / 100.0 });
+  });
+
+  stealthBtn.addEventListener('click', () => {
+    stealthOn = !stealthOn;
+    stealthBtn.classList.toggle('active', stealthOn);
+    stealthBtn.textContent = stealthOn ? '🙈 已隐藏' : '👁 录屏隐藏';
+    postNative({ action: 'setStealth', value: stealthOn });
+  });
+
+  mirrorBtn.addEventListener('click', () => {
+    const on = scroller.classList.toggle('mirror');
+    mirrorBtn.classList.toggle('active', on);
+  });
+
+  editBtn.addEventListener('click', () => {
+    setPlaying(false);
+    if (voiceActive) postNative({ action: 'toggleVoice', value: false });
+    scriptInput.value = rawScriptText;
+    editorOverlay.style.display = 'flex';
+    postNative({ action: 'focusEditor' });
+    setTimeout(() => scriptInput.focus(), 30);
+  });
+  scriptInput.addEventListener('mousedown', () => {
+    postNative({ action: 'focusEditor' });
+  });
+  cancelEditBtn.addEventListener('click', () => { editorOverlay.style.display = 'none'; });
+  clearEditBtn.addEventListener('click', () => {
+    scriptInput.value = '';
+    scriptInput.focus();
+  });
+  pasteClipBtn.addEventListener('click', () => {
+    postNative({ action: 'readClipboard' });
+  });
+  autoWrapBtn.addEventListener('click', () => {
+    scriptInput.value = autoFormatLines(scriptInput.value);
+    scriptInput.focus();
+  });
+  window.onClipboardText = function(txt) {
+    if (typeof txt === 'string') {
+      scriptInput.value = autoFormatLines(txt);
+      scriptInput.focus();
+    }
+  };
+  saveEditBtn.addEventListener('click', () => {
+    const txt = autoFormatLines(scriptInput.value);
+    editorOverlay.style.display = 'none';
+    renderScriptDOM(txt);
+    paintCursor(0);
+    scrollFloat = 0;
+    scroller.scrollTop = 0;
+    postNative({ action: 'saveScript', text: txt });
+  });
+
+  closeBtn.addEventListener('click', () => postNative({ action: 'quit' }));
+
+  window.addEventListener('keydown', (e) => {
+    if (editorOverlay.style.display === 'flex') {
+      if (e.key === 'Escape') editorOverlay.style.display = 'none';
+      return;
+    }
+    if (e.key === 'v' || e.key === 'V') {
+      e.preventDefault();
+      toggleVoiceMode();
+    } else if (e.code === 'Space') {
+      e.preventDefault();
+      if (playing) setPlaying(false); else startWithCountdown();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSpeed(speedPxPerSec + (e.shiftKey ? 5 : 1));
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSpeed(speedPxPerSec - (e.shiftKey ? 5 : 1));
+    } else if (e.key === '+' || e.key === '=') {
+      e.preventDefault();
+      setFontSize(Number(sizeRange.value) + 2);
+    } else if (e.key === '-' || e.key === '_') {
+      e.preventDefault();
+      setFontSize(Number(sizeRange.value) - 2);
+    } else if (e.key === 'r' || e.key === 'R') {
+      setPlaying(false);
+      cursorSpanIdx = 0;
+    cursorHanIdx = 0;
+      paintCursor(0);
+      targetScrollY = 0;
+    }
+  });
+</script>
+</body>
+</html>
