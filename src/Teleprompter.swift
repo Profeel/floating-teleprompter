@@ -103,6 +103,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNa
     private var isVideoRecording = false
     private var videoRecordStartTime: TimeInterval = 0
     private var cameraPreviewVisible = true
+    private var isTerminating = false
 
     override init() {
         let exeURL = URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent()
@@ -1235,6 +1236,64 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNa
         }
     }
 
+    private func beginGracefulShutdown(fromTerminateDelegate: Bool) {
+        if isTerminating { return }
+        isTerminating = true
+
+        window?.orderOut(nil)
+        stopAudioAndTask(notifyUI: false)
+        recordMeterTimer?.invalidate()
+        recordMeterTimer = nil
+        cameraPreviewView?.isHidden = true
+        cameraPreviewView?.previewLayer.session = nil
+
+        // Hard safety net: never hang unclosably if a USB UVC driver stalls stopRunning()
+        DispatchQueue.global(qos: .userInteractive).asyncAfter(deadline: .now() + 1.5) {
+            _exit(0)
+        }
+
+        captureQueue.async {
+            if let out = self.movieOutput, out.isRecording {
+                out.stopRecording()
+            }
+            if let out = self.audioFileOutput, out.isRecording {
+                out.stopRecording()
+            }
+            if let session = self.captureSession {
+                if session.isRunning { session.stopRunning() }
+            }
+            if let session = self.audioCaptureSession {
+                if session.isRunning { session.stopRunning() }
+            }
+            self.captureSession = nil
+            self.movieOutput = nil
+            self.audioCaptureSession = nil
+            self.audioFileOutput = nil
+            self.isVideoRecording = false
+            self.isAudioRecording = false
+
+            DispatchQueue.main.async {
+                if fromTerminateDelegate {
+                    NSApp.reply(toApplicationShouldTerminate: true)
+                } else {
+                    NSApp.terminate(nil)
+                }
+            }
+        }
+    }
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        if isTerminating {
+            return (captureSession == nil && audioCaptureSession == nil) ? .terminateNow : .terminateLater
+        }
+        if captureSession == nil && audioCaptureSession == nil && !isVideoRecording && !isAudioRecording {
+            stopAudioAndTask(notifyUI: false)
+            return .terminateNow
+        }
+        beginGracefulShutdown(fromTerminateDelegate: true)
+        return .terminateLater
+    }
+
     private func teardownCameraSession() {
         DispatchQueue.main.async {
             self.cameraPreviewView?.isHidden = true
@@ -1895,11 +1954,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNa
                 exportRecording(sourcePath: path, format: fmt)
             }
         case "quit":
-            stopAudioAndTask(notifyUI: false)
-            stopRecordingSession(notifyUI: false)
-            teardownAudioCaptureSession()
-            teardownCameraSession()
-            NSApp.terminate(nil)
+            beginGracefulShutdown(fromTerminateDelegate: false)
         default:
             break
         }
