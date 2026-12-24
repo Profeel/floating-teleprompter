@@ -28,11 +28,13 @@ cat > "$APP_DIR/Contents/Info.plist" << EOF
   <key>CFBundleVersion</key>
   <string>${VERSION}</string>
   <key>LSMinimumSystemVersion</key>
-  <string>13.0</string>
+  <string>15.0</string>
   <key>LSUIElement</key>
   <true/>
   <key>NSHighResolutionCapable</key>
   <true/>
+  <key>NSCameraUsageDescription</key>
+  <string>悬浮提词器需要使用摄像头进行提词预览与录像。</string>
   <key>NSMicrophoneUsageDescription</key>
   <string>悬浮提词器需要使用麦克风，实时识别您当前念到的台词并自动滚动。</string>
   <key>NSSpeechRecognitionUsageDescription</key>
@@ -50,6 +52,9 @@ swiftc -O \
   -framework WebKit \
   -framework Speech \
   -framework AVFoundation \
+  -framework CoreAudio \
+  -framework AudioToolbox \
+  -framework CoreMedia \
   "$ROOT_DIR/src/Teleprompter.swift" \
   -o "$APP_DIR/Contents/MacOS/FloatingTeleprompter"
 

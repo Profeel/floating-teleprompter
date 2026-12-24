@@ -60,6 +60,218 @@
   }
   .btn:hover { background: rgba(255,255,255,0.18); }
   .btn:active { transform: scale(0.96); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed !important; }
+  .btn.device-btn {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.14);
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #E2E8F0;
+    gap: 4px;
+  }
+  .btn.device-btn.open {
+    background: rgba(255, 224, 27, 0.18);
+    border-color: rgba(255, 224, 27, 0.55);
+    color: var(--accent);
+  }
+  .device-btn-label {
+    display: inline-block;
+    max-width: 118px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+  .device-menu {
+    position: fixed;
+    display: none;
+    flex-direction: column;
+    min-width: 248px;
+    max-width: 340px;
+    background: rgba(20, 22, 29, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58);
+    z-index: 45;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+  }
+  .device-menu.show { display: flex; }
+  .device-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .device-menu-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #E2E8F0;
+  }
+  .device-refresh-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: #CBD5E1;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .device-refresh-btn:hover {
+    background: rgba(255, 224, 27, 0.2);
+    color: var(--accent);
+    border-color: rgba(255, 224, 27, 0.45);
+  }
+  .device-menu-list {
+    max-height: 210px;
+    overflow-y: auto;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .device-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 8px;
+    color: #F1F5F9;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .device-row:hover { background: rgba(255, 255, 255, 0.1); }
+  .device-row.selected { background: rgba(255, 224, 27, 0.12); color: #FFFFFF; }
+  .device-check {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid rgba(255, 255, 255, 0.32);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 900;
+    color: transparent;
+  }
+  .device-row.selected .device-check {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0B0C0F;
+  }
+  .device-row-name {
+    flex: 1;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+  .device-tag {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    color: #93C5FD;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 99px;
+    padding: 1px 6px;
+  }
+  .device-empty {
+    padding: 12px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .device-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 6px 8px 3px 8px;
+    letter-spacing: 0.02em;
+  }
+  .device-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.09);
+    margin: 4px 6px;
+  }
+  .fps-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 8px 6px 8px;
+  }
+  .fps-pill {
+    background: rgba(255, 255, 255, 0.08);
+    color: #CBD5E1;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .fps-pill:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+  }
+  .fps-pill.active {
+    background: rgba(255, 224, 27, 0.22);
+    border-color: rgba(255, 224, 27, 0.65);
+    color: var(--accent);
+  }
+  .orient-group {
+    display: flex;
+    gap: 6px;
+    padding: 4px 8px 6px 8px;
+  }
+  .orient-btn {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.06);
+    color: #CBD5E1;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 7px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .orient-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
+  .orient-btn.active {
+    background: rgba(56, 189, 248, 0.24);
+    border-color: rgba(56, 189, 248, 0.6);
+    color: #E0F2FE;
+  }
+  .device-live-badge {
+    margin: 4px 8px 2px 8px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    color: #86EFAC;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .device-note {
+    margin: 4px 8px 2px 8px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #94A3B8;
+    font-size: 10.5px;
+    line-height: 1.4;
+  }
   .btn.voice { background: linear-gradient(135deg, #22C55E, #16A34A); color: #052E16; border-color: transparent; font-weight: 800; }
   .btn.voice.listening { background: #EF4444; color: #FFFFFF; box-shadow: 0 0 16px rgba(239,68,68,0.5); }
   .btn.primary { background: var(--accent); color: #0B0C0F; border-color: transparent; font-weight: 800; }
@@ -67,6 +279,253 @@
   .btn.active { background: rgba(34, 197, 94, 0.25); border-color: var(--green); color: #86EFAC; }
   .btn.close-btn { margin-left: auto; background: rgba(239,68,68,0.2); color: #FCA5A5; border-color: rgba(239,68,68,0.3); padding: 5px 9px; }
   .btn.close-btn:hover { background: rgba(239,68,68,0.45); color: #fff; }
+  .btn.srt-btn { background: rgba(56, 189, 248, 0.16); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.35); }
+  .btn.srt-btn:hover { background: rgba(56, 189, 248, 0.28); color: #E0F2FE; }
+  .btn.rec { background: linear-gradient(135deg, #EF4444, #DC2626); color: #FFFFFF; border-color: transparent; font-weight: 800; }
+  .btn.rec:hover { filter: brightness(1.08); }
+  .btn.rec.recording { background: #B91C1C; box-shadow: 0 0 18px rgba(239, 68, 68, 0.65); animation: recPulse 1.2s ease-in-out infinite; }
+  @keyframes recPulse {
+    0%, 100% { box-shadow: 0 0 12px rgba(239, 68, 68, 0.45); }
+    50% { box-shadow: 0 0 22px rgba(239, 68, 68, 0.85); }
+  }
+
+  /* Capture & SRT Timeline Bar */
+  .srt-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: rgba(17, 24, 39, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    flex-wrap: wrap;
+  }
+  body.srt-mode .srt-bar {
+    border-bottom-color: rgba(56, 189, 248, 0.28);
+  }
+  body.srt-mode .text-only { display: none !important; }
+  body:not(.srt-mode) .srt-only { display: none !important; }
+
+  .seg-group {
+    display: inline-flex;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.14s, color 0.14s;
+  }
+  .seg-btn:hover { color: #fff; }
+  .seg-btn.active {
+    background: rgba(56, 189, 248, 0.24);
+    color: #E0F2FE;
+  }
+  .seg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .rec-elapsed {
+    font-size: 12px;
+    font-weight: 700;
+    color: #FCA5A5;
+    font-variant-numeric: tabular-nums;
+    display: none;
+  }
+  .rec-elapsed.active { display: inline; }
+
+  .fmt-pills {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .fmt-pill {
+    background: transparent;
+    color: #CBD5E1;
+    border: none;
+    border-radius: 5px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+  }
+  .fmt-pill:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+  .fmt-pill.active { background: rgba(255, 224, 27, 0.26); color: var(--accent); }
+
+  /* Post-Recording Saved & Export Banner */
+  .saved-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 12px;
+    background: rgba(22, 163, 74, 0.22);
+    border-bottom: 1px solid rgba(34, 197, 94, 0.45);
+    flex-wrap: wrap;
+  }
+  .saved-banner.show { display: flex; }
+  .saved-banner-info {
+    font-size: 12px;
+    font-weight: 700;
+    color: #BBF7D0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 55%;
+  }
+  .saved-banner-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .srt-timecode {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    min-width: 112px;
+    text-align: center;
+    background: rgba(255,255,255,0.06);
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .srt-scrub-wrap {
+    flex: 1;
+    min-width: 110px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #srtScrub {
+    width: 100%;
+    accent-color: #38BDF8;
+    cursor: pointer !important;
+  }
+  .rec-meter {
+    width: 56px;
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 99px;
+    overflow: hidden;
+    display: none;
+  }
+  .rec-meter.active { display: block; }
+  #recMeterFill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22C55E, #FFE01B, #EF4444);
+    transition: width 0.06s linear;
+  }
+  .srt-file-badge {
+    font-size: 11px;
+    color: #93C5FD;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* SRT Cue Cards */
+  .srt-cue {
+    position: relative;
+    padding: 10px 14px 12px 16px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    border-left: 3px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+  }
+  .srt-cue:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .srt-cue-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .srt-cue-next-tag {
+    color: #38BDF8;
+    font-weight: 700;
+    display: none;
+  }
+  .srt-cue-text {
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    font-weight: 700;
+    color: #F8FAFC;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .srt-cue-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+  }
+  .srt-cue-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+  }
+  .srt-cue.past {
+    opacity: 0.45;
+    border-left-color: rgba(148, 163, 184, 0.28);
+  }
+  .srt-cue.active {
+    background: rgba(255, 224, 27, 0.13);
+    border-left-color: var(--accent);
+  }
+  .srt-cue.active .srt-cue-text {
+    color: var(--accent);
+    text-shadow: 0 0 14px rgba(255, 224, 27, 0.3);
+  }
+  .srt-cue.upcoming {
+    border-left-color: #38BDF8;
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .srt-cue.upcoming .srt-cue-next-tag {
+    display: inline;
+  }
+
+  .hint-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mini-link {
+    background: rgba(255,255,255,0.1);
+    color: #E2E8F0;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 5px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mini-link:hover { background: rgba(255,224,27,0.22); color: var(--accent); }
 
   .mic-dot {
     width: 8px; height: 8px;
@@ -242,14 +701,14 @@
 </head>
 <body>
   <div class="toolbar" id="dragBar">
-    <button class="btn voice" id="voiceBtn" title="V 键开启/停止语音识别自动跟随">
+    <button class="btn voice text-only" id="voiceBtn" title="V 键开启/停止语音识别自动跟随">
       <span class="mic-dot" id="micDot"></span>
       <span id="voiceBtnLabel">🎙 语音跟随</span>
     </button>
-    <button class="btn primary" id="playBtn" title="Space 匀速播放/暂停">▶ 匀速</button>
-    <button class="btn" id="resetBtn" title="R 回到顶部">↺ 顶部</button>
+    <button class="btn primary text-only" id="playBtn" title="Space 匀速播放/暂停">▶ 匀速</button>
+    <button class="btn text-only" id="resetBtn" title="R 回到顶部">↺ 顶部</button>
 
-    <div class="ctrl" title="↑ / ↓ 键每次 ±1 格微调（Shift+↑↓ ±5 格）">
+    <div class="ctrl text-only" title="↑ / ↓ 键每次 ±1 格微调（Shift+↑↓ ±5 格）">
       <span>速度</span>
       <button class="step-btn" id="speedDownBtn" title="减 1 格 (↓)">−</button>
       <input type="range" id="speedRange" min="10" max="120" step="1" value="46" />
@@ -271,11 +730,47 @@
 
     <button class="btn" id="stealthBtn" title="开启后录屏/会议看不到提词器">👁 录屏隐藏</button>
     <button class="btn" id="mirrorBtn" title="水平镜像">⇄ 镜像</button>
+    <button class="btn srt-btn" id="importSrtBtn" title="导入 .srt 字幕文件，按时间轨提词录音">📄 导入 SRT</button>
     <button class="btn" id="editBtn" title="改词">✎ 改词</button>
     <button class="btn close-btn" id="closeBtn" title="关闭">✕</button>
   </div>
 
+  <div class="srt-bar" id="srtBar">
+    <div class="seg-group" title="选择仅录音或使用已选摄像头录像">
+      <button class="seg-btn active" id="capAudioBtn">🎙 录音</button>
+      <button class="seg-btn" id="capVideoBtn">📹 录像</button>
+    </div>
+    <button class="btn rec" id="srtRecBtn" title="T 键开始/停止录音或录像">● 开始录音</button>
+    <button class="btn" id="camPreviewBtn" style="display:none;" title="显示/隐藏摄像头预览">📷 预览开</button>
+    <button class="btn device-btn" id="videoDeviceBtn" title="选择摄像头设备">📷 <span class="device-btn-label" id="videoDeviceLabel">摄像头</span> ▾</button>
+    <button class="btn device-btn" id="videoSettingsBtn" title="摄像头分辨率与网络摄像头设置">📐 <span class="device-btn-label" id="videoSettingsLabel">1080p</span> ▾</button>
+    <button class="btn device-btn" id="audioDeviceBtn" title="选择音频输入设备">🎤 <span class="device-btn-label" id="audioDeviceLabel">麦克风</span> ▾</button>
+    <span class="rec-elapsed" id="recElapsed">00:00.0</span>
+
+    <button class="btn primary srt-only" id="srtPlayBtn" title="Space 仅演练时间轨（不录制）">▶ 演练</button>
+    <button class="btn srt-only" id="srtResetBtn" title="R 回到 00:00">↺ 归零</button>
+    <span class="srt-timecode srt-only" id="srtTimecode">00:00.0 / 00:00.0</span>
+    <div class="srt-scrub-wrap srt-only">
+      <input type="range" id="srtScrub" min="0" max="100" step="0.05" value="0" />
+    </div>
+    <div class="rec-meter" id="recMeter"><div id="recMeterFill"></div></div>
+    <span class="srt-file-badge srt-only" id="srtFileBadge"></span>
+    <button class="btn srt-btn srt-only" id="srtToPlainBtn" title="去掉 SRT 时间轴，转为普通字幕提词（支持调速/改词/匀速滚动+录音录像）">📝 转纯字幕</button>
+    <button class="btn srt-btn text-only" id="backToSrtBtn" style="display:none;" title="切回已导入的 SRT 时间轨模式">⏱ 切回时间轨</button>
+    <button class="btn srt-only" id="srtExitBtn" title="退出 SRT 时间轨，恢复原提词稿">退出 SRT</button>
+  </div>
+
   <div class="progress-bar"><div id="progressFill"></div></div>
+
+  <div class="saved-banner" id="savedBanner">
+    <span class="saved-banner-info" id="savedBannerInfo">✅ 已自动保存</span>
+    <div class="saved-banner-actions">
+      <div class="fmt-pills" id="exportFormatPills" title="点击选择导出格式"></div>
+      <button class="btn primary" id="exportRecBtn" style="padding:3px 10px;font-size:12px;">💾 导出</button>
+      <button class="btn" id="revealRecBtn" style="padding:3px 9px;font-size:12px;">📂 打开位置</button>
+      <button class="btn" id="dismissBannerBtn" style="padding:3px 7px;font-size:12px;" title="关闭提示">✕</button>
+    </div>
+  </div>
 
   <div class="stage">
     <div class="guide-band"><span class="guide-arrow">▶</span></div>
@@ -306,11 +801,21 @@
   </div>
 
   <div class="hint">
-    <span id="voiceStatus">点击「🎙 语音跟随」说哪滚哪 · 点任意文字可跳转定位 · V 语音 · Space 匀速 · R 回顶</span>
+    <span id="voiceStatus">可选「🎙 录音 / 📹 录像」直接录制 · 或点「📄 导入 SRT」按时间轨录制 · T 键启停录制</span>
     <span id="timeEst">0 字</span>
   </div>
 
+  <div class="device-menu" id="deviceMenu" role="menu" aria-hidden="true">
+    <div class="device-menu-header">
+      <span class="device-menu-title" id="deviceMenuTitle">设备</span>
+      <button class="device-refresh-btn" id="deviceRefreshBtn" type="button">↻ 刷新</button>
+    </div>
+    <div class="device-menu-list" id="deviceMenuList"></div>
+  </div>
+
 <script>
+  const stageEl = document.querySelector('.stage');
+  const guideBand = document.querySelector('.guide-band');
   const scroller = document.getElementById('scroller');
   const scriptDisplay = document.getElementById('scriptDisplay');
   const voiceBtn = document.getElementById('voiceBtn');
@@ -342,7 +847,42 @@
   const progressFill = document.getElementById('progressFill');
   const timeEst = document.getElementById('timeEst');
   const dragBar = document.getElementById('dragBar');
+  const importSrtBtn = document.getElementById('importSrtBtn');
+  const capAudioBtn = document.getElementById('capAudioBtn');
+  const capVideoBtn = document.getElementById('capVideoBtn');
+  const camPreviewBtn = document.getElementById('camPreviewBtn');
+  const videoDeviceBtn = document.getElementById('videoDeviceBtn');
+  const videoDeviceLabel = document.getElementById('videoDeviceLabel');
+  const videoSettingsBtn = document.getElementById('videoSettingsBtn');
+  const videoSettingsLabel = document.getElementById('videoSettingsLabel');
+  const audioDeviceBtn = document.getElementById('audioDeviceBtn');
+  const audioDeviceLabel = document.getElementById('audioDeviceLabel');
+  const deviceMenu = document.getElementById('deviceMenu');
+  const deviceMenuTitle = document.getElementById('deviceMenuTitle');
+  const deviceRefreshBtn = document.getElementById('deviceRefreshBtn');
+  const deviceMenuList = document.getElementById('deviceMenuList');
+  const recElapsed = document.getElementById('recElapsed');
+  const srtRecBtn = document.getElementById('srtRecBtn');
+  const srtPlayBtn = document.getElementById('srtPlayBtn');
+  const srtResetBtn = document.getElementById('srtResetBtn');
+  const srtTimecode = document.getElementById('srtTimecode');
+  const srtScrub = document.getElementById('srtScrub');
+  const recMeter = document.getElementById('recMeter');
+  const recMeterFill = document.getElementById('recMeterFill');
+  const srtFileBadge = document.getElementById('srtFileBadge');
+  const srtToPlainBtn = document.getElementById('srtToPlainBtn');
+  const backToSrtBtn = document.getElementById('backToSrtBtn');
+  const srtExitBtn = document.getElementById('srtExitBtn');
+  const savedBanner = document.getElementById('savedBanner');
+  const savedBannerInfo = document.getElementById('savedBannerInfo');
+  const dismissBannerBtn = document.getElementById('dismissBannerBtn');
+  const exportFormatPills = document.getElementById('exportFormatPills');
+  const exportRecBtn = document.getElementById('exportRecBtn');
+  const revealRecBtn = document.getElementById('revealRecBtn');
 
+  let mode = 'text'; // 'text' | 'srt'
+  let captureKind = 'audio'; // 'audio' | 'video'
+  let camPreviewOn = true;
   let playing = false;
   let voiceActive = false;
   let speedPxPerSec = 46;
@@ -352,9 +892,48 @@
   let stealthOn = false;
   let rawScriptText = '';
 
+  // SRT timeline & recording state
+  let srtCues = [];
+  let srtCueEls = [];
+  let srtFileName = '';
+  let srtFilePath = '';
+  let srtDurationSec = 0;
+  let srtTimeSec = 0;
+  let srtPlaying = false;
+  let srtRecording = false;
+  let srtStopping = false;
+  let srtPendingRecordStart = false;
+  let resumeUniformScrollOnRec = false;
+  let srtLastTickTs = null;
+  let srtActiveCueIdx = -1;
+  let srtLastScrolledIdx = -1;
+  let lastSavedRecPath = '';
+  let lastRevealPath = '';
+  let lastSavedMediaType = 'audio';
+  let selectedExportFormat = 'wav';
+  let recStartedAtMs = 0;
+  let activeCountdownTimer = null;
+
+  // Device selection state
+  const deviceState = {
+    videoDevices: [],
+    audioDevices: [],
+    selectedVideoId: '',
+    selectedAudioId: '',
+    activeCameraName: '',
+    activeAudioName: '',
+    videoResolutions: [],
+    selectedResolutionKey: '',
+    selectedResolutionShort: '',
+    selectedFps: 30,
+    fpsOptions: [],
+    previewMirrored: true,
+    openKind: null // 'video' | 'audio' | 'videoSettings' | null
+  };
+
   // Dual index for bulletproof Chinese+English mixed speech matching:
   // allSpans[i] = every visible char/letter span
-  // hanChars[h] = Chinese/digit-only sequence (eliminates English-word ASR gaps during mixed speech)
+  // hanChars[h] = Chinese/digit-only sequence (eliminates English brand ASR gaps)
   // hanToSpan[h] = corresponding index in allSpans
   let allSpans = [];
   let hanChars = [];
@@ -444,12 +1023,48 @@
     }
   }
 
-  function scrollCursorIntoGuide(sIdx) {
+  function getDesiredScrollForSpan(el) {
+    const bandRect = guideBand.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    const bandCenterY = bandRect.top + bandRect.height / 2;
+    const elCenterY = elRect.top + elRect.height / 2;
+    return Math.max(0, scroller.scrollTop + (elCenterY - bandCenterY));
+  }
+
+  function syncGuidePadding(snapCurrent = false) {
+    if (!stageEl || !guideBand) return;
+    const stageRect = stageEl.getBoundingClientRect();
+    const bandRect = guideBand.getBoundingClientRect();
+    const padTop = Math.max(16, Math.round(bandRect.top - stageRect.top + 6));
+    const padBottom = Math.max(200, Math.round(stageRect.height - (bandRect.top - stageRect.top)));
+    scroller.style.paddingTop = padTop + 'px';
+    scroller.style.paddingBottom = padBottom + 'px';
+    if (snapCurrent && !playing && allSpans.length > 0) {
+      const clamped = Math.max(0, Math.min(allSpans.length - 1, cursorSpanIdx));
+      const desired = getDesiredScrollForSpan(allSpans[clamped]);
+      targetScrollY = null;
+      scroller.scrollTop = desired;
+      scrollFloat = desired;
+    }
+  }
+
+  syncGuidePadding(false);
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => syncGuidePadding(!playing)).observe(stageEl);
+  }
+  window.addEventListener('resize', () => syncGuidePadding(!playing));
+
+  function scrollCursorIntoGuide(sIdx, immediate = false) {
     const el = allSpans[Math.max(0, Math.min(allSpans.length - 1, sIdx))];
     if (!el) return;
-    // Keep ~46% top buffer so 2 full lines of already-spoken text stay clearly visible above the guide band!
-    const desired = Math.max(0, el.offsetTop - scroller.clientHeight * 0.46);
-    targetScrollY = desired;
+    const desired = getDesiredScrollForSpan(el);
+    if (immediate) {
+      targetScrollY = null;
+      scroller.scrollTop = desired;
+      scrollFloat = desired;
+    } else {
+      targetScrollY = desired;
+    }
   }
 
   function jumpToSpan(sIdx, doScroll) {
@@ -548,6 +1163,7 @@
     renderScriptDOM(clean);
     scriptInput.value = clean;
     paintCursor(0);
+    requestAnimationFrame(() => syncGuidePadding(true));
   };
 
   function searchHanWindow(hanStr, spokenHan, winStart, winEnd, minRatio, tailLens) {
@@ -676,8 +1292,12 @@
 
   function startWithCountdown() {
     if (voiceActive) postNative({ action: 'toggleVoice', value: false });
+    if (srtRecording && recStartedAtMs > 0) {
+      recElapsed.textContent = fmtTime((performance.now() - recStartedAtMs) / 1000);
+    }
+
     if (playing) { setPlaying(false); return; }
-    if (scroller.scrollTop < 10) {
+    if (scroller.scrollTop < 10 && !srtRecording) {
       let n = 3;
       countdownEl.style.display = 'flex';
       countdownEl.textContent = n;
@@ -696,8 +1316,49 @@
     }
   }
 
-  // Unified 60fps animation loop: handles BOTH buttery spring voice-follow AND classic constant-speed!
+  // Unified 60fps animation loop: handles text mode (voice-follow / constant-speed) AND SRT timeline mode
   function tick(ts) {
+    if (mode === 'srt') {
+      if (srtPlaying) {
+        if (srtLastTickTs !== null) {
+          const dt = Math.min(0.1, (ts - srtLastTickTs) / 1000);
+          srtTimeSec += dt;
+          if (srtDurationSec > 0 && srtTimeSec >= srtDurationSec + 1.5) {
+            srtTimeSec = srtDurationSec;
+            if (srtRecording && !srtStopping) {
+              stopSrtRecording(true);
+            } else if (!srtRecording) {
+              setSrtPlaying(false);
+            }
+          }
+          updateSrtTimelineUI(false);
+        }
+        srtLastTickTs = ts;
+      } else {
+        srtLastTickTs = null;
+      }
+
+      if (targetScrollY !== null) {
+        const diff = targetScrollY - scroller.scrollTop;
+        if (Math.abs(diff) < 0.6) {
+          scroller.scrollTop = targetScrollY;
+          targetScrollY = null;
+        } else {
+          scroller.scrollTop += diff * 0.16;
+        }
+        scrollFloat = scroller.scrollTop;
+      }
+
+      const pct = srtDurationSec > 0 ? Math.min(100, (srtTimeSec / srtDurationSec) * 100) : 0;
+      progressFill.style.width = `${pct}%`;
+      requestAnimationFrame(tick);
+      return;
+    }
+
+    if (srtRecording && recStartedAtMs > 0) {
+      recElapsed.textContent = fmtTime((performance.now() - recStartedAtMs) / 1000);
+    }
+
     if (playing) {
       if (lastTs !== null) {
         const dt = Math.min(0.1, (ts - lastTs) / 1000);
@@ -758,6 +1419,7 @@
     sizeVal.textContent = px + 'px';
     document.documentElement.style.setProperty('--font-size', px + 'px');
     try { localStorage.setItem('tp_size', String(px)); } catch {}
+    requestAnimationFrame(() => syncGuidePadding(!playing));
   }
   sizeRange.addEventListener('input', (e) => setFontSize(e.target.value));
 
@@ -788,6 +1450,7 @@
   });
 
   editBtn.addEventListener('click', () => {
+    if (mode === 'srt') exitSrtMode();
     setPlaying(false);
     if (voiceActive) postNative({ action: 'toggleVoice', value: false });
     scriptInput.value = rawScriptText;
@@ -823,17 +1486,1053 @@
     paintCursor(0);
     scrollFloat = 0;
     scroller.scrollTop = 0;
+    syncGuidePadding(true);
     postNative({ action: 'saveScript', text: txt });
   });
 
   closeBtn.addEventListener('click', () => postNative({ action: 'quit' }));
 
+  // =====================================================================
+  // SRT Timeline Parsing, Rendering & Synced Audio Recording
+  // =====================================================================
+  function parseSrtTimestamp(raw) {
+    const m = raw.trim().match(/^(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})$/);
+    if (!m) return NaN;
+    const h = Number(m[1]);
+    const min = Number(m[2]);
+    const sec = Number(m[3]);
+    const ms = Number(m[4].padEnd(3, '0'));
+    return h * 3600 + min * 60 + sec + ms / 1000;
+  }
+
+  function parseSrt(content) {
+    const normalized = (content || '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    const blocks = normalized.split(/\n{2,}/);
+    const cues = [];
+    for (const block of blocks) {
+      const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+      if (lines.length < 2) continue;
+      let timeLineIdx = -1;
+      for (let i = 0; i < Math.min(2, lines.length); i++) {
+        if (lines[i].includes('-->')) { timeLineIdx = i; break; }
+      }
+      if (timeLineIdx === -1) continue;
+      const parts = lines[timeLineIdx].split('-->');
+      if (parts.length < 2) continue;
+      const startSec = parseSrtTimestamp(parts[0]);
+      const endSec = parseSrtTimestamp(parts[1].trim().split(/\s+/)[0]);
+      if (Number.isNaN(startSec) || Number.isNaN(endSec)) continue;
+      const text = lines
+        .slice(timeLineIdx + 1)
+        .join('\n')
+        .replace(/<[^>]+>/g, '')
+        .trim();
+      if (!text) continue;
+      cues.push({
+        index: cues.length + 1,
+        startSec,
+        endSec: Math.max(endSec, startSec + 0.2),
+        text
+      });
+    }
+    cues.sort((a, b) => a.startSec - b.startSec);
+    return cues;
+  }
+
+  function fmtTime(sec) {
+    const clamped = Math.max(0, Number(sec) || 0);
+    const m = String(Math.floor(clamped / 60)).padStart(2, '0');
+    const s = (clamped % 60).toFixed(1).padStart(4, '0');
+    return `${m}:${s}`;
+  }
+
+  function enterSrtMode(info) {
+    const cues = parseSrt(info.content);
+    if (cues.length === 0) {
+      voiceStatus.textContent = '⚠️ 未解析到有效 SRT 字幕条目，请检查文件格式';
+      return;
+    }
+
+    setPlaying(false);
+    if (voiceActive) postNative({ action: 'toggleVoice', value: false });
+    if (srtRecording) postNative({ action: 'stopRecording' });
+    cancelCountdown();
+
+    mode = 'srt';
+    document.body.classList.add('srt-mode');
+    srtCues = cues;
+    srtFileName = info.name || '字幕.srt';
+    srtFilePath = info.path || '';
+    srtDurationSec = cues[cues.length - 1].endSec;
+    srtTimeSec = 0;
+    srtPlaying = false;
+    srtRecording = false;
+    srtPendingRecordStart = false;
+    srtActiveCueIdx = -1;
+    srtLastScrolledIdx = -1;
+
+    srtFileBadge.textContent = srtFileName;
+    srtFileBadge.title = srtFilePath || srtFileName;
+    srtScrub.max = String(Math.max(1, srtDurationSec));
+    srtScrub.value = '0';
+    savedBanner.classList.remove('show');
+    recMeter.classList.remove('active');
+
+    renderSrtCuesDOM();
+    updateSrtTimelineUI(true);
+    refreshCaptureButtons();
+    voiceStatus.textContent = `📄 已导入 ${srtFileName}（${cues.length} 条字幕 · 可选录音或录像后点击开始，点任意字幕可跳转）`;
+    timeEst.textContent = `${cues.length} 条 · ${fmtTime(srtDurationSec)}`;
+  }
+
+  function convertSrtToPlainTextMode() {
+    if (srtCues.length === 0) return;
+    cancelCountdown();
+    if (srtRecording) postNative({ action: 'stopRecording' });
+    setSrtPlaying(false);
+
+    const plainText = srtCues
+      .map((c) => c.text.replace(/\s*\n+\s*/g, ' ').trim())
+      .filter(Boolean)
+      .join('\n');
+
+    mode = 'text';
+    document.body.classList.remove('srt-mode');
+    backToSrtBtn.style.display = 'inline-flex';
+    refreshCaptureButtons();
+
+    renderScriptDOM(plainText);
+    scriptInput.value = plainText;
+    paintCursor(0);
+    scrollFloat = 0;
+    scroller.scrollTop = 0;
+    requestAnimationFrame(() => syncGuidePadding(true));
+    postNative({ action: 'saveScript', text: plainText });
+
+    voiceStatus.textContent = `📝 已去掉时间信息转为普通字幕（${srtCues.length} 行）· 可调速/改词/匀速滚动并直接录音或录像`;
+  }
+
+  function reopenSrtTimelineMode() {
+    if (srtCues.length === 0) return;
+    setPlaying(false);
+    if (voiceActive) postNative({ action: 'toggleVoice', value: false });
+    if (srtRecording) postNative({ action: 'stopRecording' });
+    cancelCountdown();
+
+    mode = 'srt';
+    document.body.classList.add('srt-mode');
+    backToSrtBtn.style.display = 'none';
+    srtTimeSec = 0;
+    srtLastScrolledIdx = -1;
+    renderSrtCuesDOM();
+    updateSrtTimelineUI(true);
+    refreshCaptureButtons();
+    voiceStatus.textContent = `⏱ 已切回 SRT 时间轨模式：${srtFileName}`;
+    timeEst.textContent = `${srtCues.length} 条 · ${fmtTime(srtDurationSec)}`;
+  }
+
+  function exitSrtMode() {
+    cancelCountdown();
+    if (srtRecording) postNative({ action: 'stopRecording' });
+    setSrtPlaying(false);
+    mode = 'text';
+    document.body.classList.remove('srt-mode');
+    backToSrtBtn.style.display = srtCues.length > 0 ? 'inline-flex' : 'none';
+    refreshCaptureButtons();
+    renderScriptDOM(rawScriptText);
+    paintCursor(0);
+    syncGuidePadding(true);
+    voiceStatus.textContent = '已返回纯文本提词模式 · 可直接录音/录像 · V 语音跟随 · Space 匀速';
+  }
+
+  function renderSrtCuesDOM() {
+    scriptDisplay.innerHTML = '';
+    srtCueEls = [];
+    const frag = document.createDocumentFragment();
+    srtCues.forEach((cue, idx) => {
+      const card = document.createElement('div');
+      card.className = 'srt-cue';
+
+      const meta = document.createElement('div');
+      meta.className = 'srt-cue-meta';
+
+      const rangeEl = document.createElement('span');
+      rangeEl.textContent = `#${cue.index}  ${fmtTime(cue.startSec)} → ${fmtTime(cue.endSec)}`;
+
+      const nextTag = document.createElement('span');
+      nextTag.className = 'srt-cue-next-tag';
+      nextTag.textContent = '即将开始';
+
+      meta.appendChild(rangeEl);
+      meta.appendChild(nextTag);
+
+      const textEl = document.createElement('div');
+      textEl.className = 'srt-cue-text';
+      textEl.textContent = cue.text;
+
+      const bar = document.createElement('div');
+      bar.className = 'srt-cue-bar';
+      const fill = document.createElement('div');
+      fill.className = 'srt-cue-bar-fill';
+      bar.appendChild(fill);
+
+      card.appendChild(meta);
+      card.appendChild(textEl);
+      card.appendChild(bar);
+
+      card.addEventListener('click', () => {
+        if (srtRecording) return;
+        srtTimeSec = cue.startSec;
+        srtLastScrolledIdx = -1;
+        updateSrtTimelineUI(true);
+      });
+
+      srtCueEls.push({ card, nextTag, fill });
+      frag.appendChild(card);
+    });
+    scriptDisplay.appendChild(frag);
+    requestAnimationFrame(() => syncGuidePadding(false));
+  }
+
+  function updateSrtTimelineUI(immediateScroll) {
+    srtTimecode.textContent = `${fmtTime(srtTimeSec)} / ${fmtTime(srtDurationSec)}`;
+    srtScrub.value = String(Math.min(srtDurationSec, srtTimeSec));
+
+    let activeIdx = -1;
+    let upcomingIdx = -1;
+
+    for (let i = 0; i < srtCues.length; i++) {
+      const cue = srtCues[i];
+      const refs = srtCueEls[i];
+      if (!refs) continue;
+
+      if (srtTimeSec >= cue.startSec && srtTimeSec <= cue.endSec) {
+        activeIdx = i;
+        refs.card.className = 'srt-cue active';
+        const span = Math.max(0.1, cue.endSec - cue.startSec);
+        const pct = Math.max(0, Math.min(100, ((srtTimeSec - cue.startSec) / span) * 100));
+        refs.fill.style.width = `${pct.toFixed(1)}%`;
+      } else if (srtTimeSec > cue.endSec) {
+        refs.card.className = 'srt-cue past';
+        refs.fill.style.width = '100%';
+      } else {
+        if (upcomingIdx === -1) upcomingIdx = i;
+        refs.card.className = 'srt-cue';
+        refs.fill.style.width = '0%';
+      }
+    }
+
+    if (activeIdx === -1 && upcomingIdx !== -1) {
+      const upRefs = srtCueEls[upcomingIdx];
+      const waitSec = Math.max(0, srtCues[upcomingIdx].startSec - srtTimeSec);
+      upRefs.card.className = 'srt-cue upcoming';
+      upRefs.nextTag.textContent = waitSec > 0.1 ? `即将开始 (${waitSec.toFixed(1)}s)` : '准备开口';
+    }
+
+    const focusIdx = activeIdx !== -1 ? activeIdx : (upcomingIdx !== -1 ? upcomingIdx : srtCues.length - 1);
+    srtActiveCueIdx = activeIdx;
+    if (focusIdx >= 0 && srtCueEls[focusIdx] && (immediateScroll || focusIdx !== srtLastScrolledIdx)) {
+      srtLastScrolledIdx = focusIdx;
+      const desired = getDesiredScrollForSpan(srtCueEls[focusIdx].card);
+      if (immediateScroll) {
+        targetScrollY = null;
+        scroller.scrollTop = desired;
+        scrollFloat = desired;
+      } else {
+        targetScrollY = desired;
+      }
+    }
+  }
+
+  function setSrtPlaying(val) {
+    srtPlaying = val;
+    srtLastTickTs = null;
+    srtPlayBtn.textContent = srtPlaying ? '⏸ 暂停' : '▶ 演练';
+    srtPlayBtn.classList.toggle('playing', srtPlaying);
+  }
+
+  function cancelCountdown() {
+    if (activeCountdownTimer) {
+      clearInterval(activeCountdownTimer);
+      activeCountdownTimer = null;
+    }
+    countdownEl.style.display = 'none';
+    srtPendingRecordStart = false;
+  }
+
+  function runCountdown(onDone) {
+    cancelCountdown();
+    let n = 3;
+    countdownEl.style.display = 'flex';
+    countdownEl.textContent = n;
+    activeCountdownTimer = setInterval(() => {
+      n -= 1;
+      if (n <= 0) {
+        clearInterval(activeCountdownTimer);
+        activeCountdownTimer = null;
+        countdownEl.style.display = 'none';
+        onDone();
+      } else {
+        countdownEl.textContent = n;
+      }
+    }, 650);
+  }
+
+  function refreshCaptureButtons() {
+    capAudioBtn.classList.toggle('active', captureKind === 'audio');
+    capVideoBtn.classList.toggle('active', captureKind === 'video');
+    camPreviewBtn.style.display = captureKind === 'video' ? 'inline-flex' : 'none';
+    camPreviewBtn.classList.toggle('active', camPreviewOn);
+    camPreviewBtn.textContent = camPreviewOn ? '📷 预览开' : '📷 预览关';
+
+    if (!srtRecording) {
+      const kindLabel = captureKind === 'video' ? '录像' : '录音';
+      srtRecBtn.textContent = mode === 'srt' ? `● 时间轨${kindLabel}` : `● 开始${kindLabel}`;
+    } else {
+      srtRecBtn.textContent = '⏹ 停止并保存';
+    }
+  }
+
+  function setCaptureKind(kind) {
+    if (srtRecording || srtPendingRecordStart) return;
+    captureKind = (kind === 'video') ? 'video' : 'audio';
+    refreshCaptureButtons();
+    postNative({ action: 'setCaptureMode', mediaType: captureKind });
+    if (captureKind === 'video') {
+      const camName = deviceState.activeCameraName || '摄像头';
+      voiceStatus.textContent = `📷 正在启动摄像头预览（${camName}）...`;
+    } else {
+      voiceStatus.textContent = '🎙 已切换至纯录音模式（48kHz WAV）';
+    }
+  }
+
+  function updateDeviceButtonsUI() {
+    const vName = deviceState.activeCameraName || '摄像头';
+    const aName = deviceState.activeAudioName || '麦克风';
+    videoDeviceLabel.textContent = vName;
+    videoDeviceBtn.title = `选择摄像头设备（当前：${vName}）`;
+    audioDeviceLabel.textContent = aName;
+    audioDeviceBtn.title = `选择音频输入设备（当前：${aName}）`;
+
+    const shortRes = deviceState.selectedResolutionShort || '1080p';
+    const fps = deviceState.selectedFps || 30;
+    videoSettingsLabel.textContent = `${shortRes} · ${fps}fps`;
+    const activeOpt = deviceState.videoResolutions.find((o) => o.key === deviceState.selectedResolutionKey);
+    const fullResLabel = activeOpt ? activeOpt.label : shortRes;
+    videoSettingsBtn.title = `摄像头设置（${vName} · ${fullResLabel} · ${fps}fps）`;
+  }
+
+  function closeDeviceMenu() {
+    deviceState.openKind = null;
+    deviceMenu.classList.remove('show');
+    deviceMenu.setAttribute('aria-hidden', 'true');
+    videoDeviceBtn.classList.remove('open');
+    videoSettingsBtn.classList.remove('open');
+    audioDeviceBtn.classList.remove('open');
+  }
+
+  function renderVideoSettingsMenu() {
+    const camShort = deviceState.activeCameraName
+      ? (deviceState.activeCameraName.length > 16
+          ? deviceState.activeCameraName.slice(0, 16) + '…'
+          : deviceState.activeCameraName)
+      : '';
+    deviceMenuTitle.textContent = camShort ? `摄像头设置 · ${camShort}` : '摄像头设置';
+    deviceMenuList.innerHTML = '';
+
+    if (deviceState.actualActiveLabel) {
+      const liveBadge = document.createElement('div');
+      liveBadge.className = 'device-live-badge';
+      liveBadge.textContent = `● 实时采集：${deviceState.actualActiveLabel}`;
+      deviceMenuList.appendChild(liveBadge);
+    }
+
+    const allRes = Array.isArray(deviceState.videoResolutions) ? deviceState.videoResolutions : [];
+    const landscapeRes = allRes.filter((o) => Number(o.width) >= Number(o.height));
+    const portraitRes = allRes.filter((o) => Number(o.height) > Number(o.width));
+    const hasBothOrientations = landscapeRes.length > 0 && portraitRes.length > 0;
+
+    const currentOpt = allRes.find((o) => o.key === deviceState.selectedResolutionKey) || allRes[0];
+    const isPortrait = currentOpt ? Number(currentOpt.height) > Number(currentOpt.width) : false;
+
+    if (hasBothOrientations) {
+      const orientSec = document.createElement('div');
+      orientSec.className = 'device-section-label';
+      orientSec.textContent = '画面方向';
+      deviceMenuList.appendChild(orientSec);
+
+      const orientGroup = document.createElement('div');
+      orientGroup.className = 'orient-group';
+
+      const makeOrientBtn = (label, targetPortrait, list) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'orient-btn' + (isPortrait === targetPortrait ? ' active' : '');
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+          if (srtRecording || list.length === 0) return;
+          const pick = list[0];
+          const rates = Array.isArray(pick.fpsOptions) && pick.fpsOptions.length > 0 ? pick.fpsOptions : [30];
+          const nextFps = rates.includes(30) ? 30 : rates[rates.length - 1];
+          deviceState.selectedResolutionKey = pick.key;
+          deviceState.selectedResolutionShort = pick.shortLabel || pick.key;
+          deviceState.selectedFps = nextFps;
+          deviceState.fpsOptions = rates;
+          postNative({ action: 'selectVideoResolution', key: pick.key, fps: nextFps });
+          voiceStatus.textContent = `📐 已切换${targetPortrait ? '竖屏' : '横屏'}：${pick.label || pick.key} · ${nextFps}fps`;
+          updateDeviceButtonsUI();
+          renderVideoSettingsMenu();
+        });
+        return btn;
+      };
+
+      orientGroup.appendChild(makeOrientBtn('▭ 横屏', false, landscapeRes));
+      orientGroup.appendChild(makeOrientBtn('▯ 竖屏', true, portraitRes));
+      deviceMenuList.appendChild(orientGroup);
+    }
+
+    const visibleRes = hasBothOrientations ? (isPortrait ? portraitRes : landscapeRes) : allRes;
+
+    const resSec = document.createElement('div');
+    resSec.className = 'device-section-label';
+    resSec.textContent = hasBothOrientations ? (isPortrait ? '竖屏分辨率' : '横屏分辨率') : '分辨率';
+    deviceMenuList.appendChild(resSec);
+
+    if (visibleRes.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'device-empty';
+      empty.textContent = '未检测到可用分辨率';
+      deviceMenuList.appendChild(empty);
+    } else {
+      visibleRes.forEach((opt) => {
+        const isSelected = opt.key === deviceState.selectedResolutionKey;
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'device-row' + (isSelected ? ' selected' : '');
+        row.setAttribute('role', 'menuitemcheckbox');
+        row.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+
+        const check = document.createElement('span');
+        check.className = 'device-check';
+        check.textContent = isSelected ? '✓' : '';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'device-row-name';
+        nameEl.textContent = opt.label || opt.key;
+
+        row.appendChild(check);
+        row.appendChild(nameEl);
+
+        if (opt.tag) {
+          const tagEl = document.createElement('span');
+          tagEl.className = 'device-tag';
+          tagEl.textContent = opt.tag;
+          row.appendChild(tagEl);
+        }
+
+        row.addEventListener('click', () => {
+          if (srtRecording) return;
+          const rates = Array.isArray(opt.fpsOptions) && opt.fpsOptions.length > 0 ? opt.fpsOptions : [30];
+          const nextFps = rates.includes(deviceState.selectedFps)
+            ? deviceState.selectedFps
+            : (rates.includes(30) ? 30 : rates[rates.length - 1]);
+          deviceState.selectedResolutionKey = opt.key;
+          deviceState.selectedResolutionShort = opt.shortLabel || opt.key;
+          deviceState.selectedFps = nextFps;
+          deviceState.fpsOptions = rates;
+          postNative({ action: 'selectVideoResolution', key: opt.key, fps: nextFps });
+          voiceStatus.textContent = `📐 已切换分辨率：${opt.label || opt.key} · ${nextFps}fps`;
+          updateDeviceButtonsUI();
+          renderVideoSettingsMenu();
+        });
+
+        deviceMenuList.appendChild(row);
+      });
+    }
+
+    const isPocket = /osmo|pocket/i.test(deviceState.activeCameraName || '');
+    const maxPortraitH = portraitRes.reduce((m, o) => Math.max(m, Number(o.height) || 0), 0);
+    if (isPocket && isPortrait && maxPortraitH <= 1920) {
+      const note = document.createElement('div');
+      note.className = 'device-note';
+      note.textContent = '提示：Pocket 3 机内录卡支持 3K 竖屏，USB 摄像头(UVC)模式硬件最高输出 1080×1920（横屏支持 4K）。';
+      deviceMenuList.appendChild(note);
+    }
+
+    const activeOpt = deviceState.videoResolutions.find((o) => o.key === deviceState.selectedResolutionKey);
+    const fpsList = (activeOpt && Array.isArray(activeOpt.fpsOptions) && activeOpt.fpsOptions.length > 0)
+      ? activeOpt.fpsOptions
+      : deviceState.fpsOptions;
+
+    if (fpsList && fpsList.length > 0) {
+      const div1 = document.createElement('div');
+      div1.className = 'device-divider';
+      deviceMenuList.appendChild(div1);
+
+      const fpsSec = document.createElement('div');
+      fpsSec.className = 'device-section-label';
+      fpsSec.textContent = '帧率';
+      deviceMenuList.appendChild(fpsSec);
+
+      const pills = document.createElement('div');
+      pills.className = 'fps-pills';
+      fpsList.forEach((fps) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'fps-pill' + (fps === deviceState.selectedFps ? ' active' : '');
+        pill.textContent = `${fps}fps`;
+        pill.addEventListener('click', () => {
+          if (srtRecording) return;
+          deviceState.selectedFps = fps;
+          postNative({
+            action: 'selectVideoResolution',
+            key: deviceState.selectedResolutionKey,
+            fps
+          });
+          const resLabel = activeOpt ? activeOpt.label : (deviceState.selectedResolutionShort || '1080p');
+          voiceStatus.textContent = `📐 已切换分辨率：${resLabel} · ${fps}fps`;
+          updateDeviceButtonsUI();
+          renderVideoSettingsMenu();
+        });
+        pills.appendChild(pill);
+      });
+      deviceMenuList.appendChild(pills);
+    }
+
+    const div2 = document.createElement('div');
+    div2.className = 'device-divider';
+    deviceMenuList.appendChild(div2);
+
+    const prevSec = document.createElement('div');
+    prevSec.className = 'device-section-label';
+    prevSec.textContent = '预览';
+    deviceMenuList.appendChild(prevSec);
+
+    const mirrorRow = document.createElement('button');
+    mirrorRow.type = 'button';
+    mirrorRow.className = 'device-row' + (deviceState.previewMirrored ? ' selected' : '');
+    mirrorRow.setAttribute('role', 'menuitemcheckbox');
+    mirrorRow.setAttribute('aria-checked', deviceState.previewMirrored ? 'true' : 'false');
+
+    const mCheck = document.createElement('span');
+    mCheck.className = 'device-check';
+    mCheck.textContent = deviceState.previewMirrored ? '✓' : '';
+
+    const mLabel = document.createElement('span');
+    mLabel.className = 'device-row-name';
+    mLabel.textContent = '预览镜像';
+
+    mirrorRow.appendChild(mCheck);
+    mirrorRow.appendChild(mLabel);
+
+    mirrorRow.addEventListener('click', () => {
+      const nextMirror = !deviceState.previewMirrored;
+      deviceState.previewMirrored = nextMirror;
+      postNative({ action: 'setCameraMirror', value: nextMirror });
+      voiceStatus.textContent = `🪞 摄像头预览镜像已${nextMirror ? '开启' : '关闭'}`;
+      renderVideoSettingsMenu();
+    });
+    deviceMenuList.appendChild(mirrorRow);
+
+    const div3 = document.createElement('div');
+    div3.className = 'device-divider';
+    deviceMenuList.appendChild(div3);
+
+    const appleSec = document.createElement('div');
+    appleSec.className = 'device-section-label';
+    appleSec.textContent = '苹果原生视频效果';
+    deviceMenuList.appendChild(appleSec);
+
+    const appleRow = document.createElement('button');
+    appleRow.type = 'button';
+    appleRow.className = 'device-row' + (deviceState.appleBackgroundEnabled ? ' selected' : '');
+
+    const aIcon = document.createElement('span');
+    aIcon.textContent = '🎨';
+    aIcon.style.fontSize = '13px';
+
+    const aLabel = document.createElement('span');
+    aLabel.className = 'device-row-name';
+    aLabel.textContent = '打开苹果背景 / 人像 / 灯光';
+
+    const aTag = document.createElement('span');
+    aTag.className = 'device-tag';
+    aTag.textContent = deviceState.appleBackgroundEnabled
+      ? '背景已开'
+      : (currentOpt && currentOpt.supportsSystemEffects === false ? '需切1080p' : '可用');
+
+    appleRow.appendChild(aIcon);
+    appleRow.appendChild(aLabel);
+    appleRow.appendChild(aTag);
+
+    appleRow.addEventListener('click', () => {
+      if (srtRecording) return;
+      if (captureKind !== 'video') {
+        captureKind = 'video';
+        refreshCaptureButtons();
+      }
+      postNative({ action: 'openAppleVideoEffects' });
+      voiceStatus.textContent = (currentOpt && currentOpt.supportsSystemEffects === false)
+        ? '🎨 4K 不支持苹果系统背景，正自动切至 1080p 并打开苹果配置面板...'
+        : '🎨 正在打开苹果原生背景 / 人像配置面板...';
+      closeDeviceMenu();
+    });
+    deviceMenuList.appendChild(appleRow);
+
+    if (currentOpt && currentOpt.supportsSystemEffects === false) {
+      const fxNote = document.createElement('div');
+      fxNote.className = 'device-note';
+      fxNote.textContent = '提示：苹果系统背景替换/人像最高支持 1080p，4K 下菜单栏效果会灰显；点上方按钮会自动切回 1080p 启用。';
+      deviceMenuList.appendChild(fxNote);
+    }
+  }
+
+  function renderDeviceMenu() {
+    const kind = deviceState.openKind;
+    if (!kind) return;
+    if (kind === 'videoSettings') {
+      renderVideoSettingsMenu();
+      return;
+    }
+    const isVideo = (kind === 'video');
+    const list = isVideo ? deviceState.videoDevices : deviceState.audioDevices;
+    const selectedId = isVideo ? deviceState.selectedVideoId : deviceState.selectedAudioId;
+
+    deviceMenuTitle.textContent = isVideo ? '摄像头设备' : '音频设备';
+    deviceMenuList.innerHTML = '';
+
+    if (!list || list.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'device-empty';
+      empty.textContent = isVideo ? '未检测到摄像头设备' : '未检测到音频输入设备';
+      deviceMenuList.appendChild(empty);
+      return;
+    }
+
+    list.forEach((dev) => {
+      const isSelected = dev.id === selectedId;
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'device-row' + (isSelected ? ' selected' : '');
+      row.setAttribute('role', 'menuitemcheckbox');
+      row.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+
+      const check = document.createElement('span');
+      check.className = 'device-check';
+      check.textContent = isSelected ? '✓' : '';
+
+      const nameEl = document.createElement('span');
+      nameEl.className = 'device-row-name';
+      nameEl.textContent = dev.name || dev.id;
+
+      row.appendChild(check);
+      row.appendChild(nameEl);
+
+      if (dev.tag) {
+        const tagEl = document.createElement('span');
+        tagEl.className = 'device-tag';
+        tagEl.textContent = dev.tag;
+        row.appendChild(tagEl);
+      }
+
+      row.addEventListener('click', () => {
+        if (srtRecording) return;
+        if (isVideo) {
+          deviceState.selectedVideoId = dev.id;
+          deviceState.activeCameraName = dev.name || dev.id;
+          postNative({ action: 'selectVideoDevice', id: dev.id });
+          voiceStatus.textContent = `📷 已切换摄像头：${deviceState.activeCameraName}`;
+        } else {
+          deviceState.selectedAudioId = dev.id;
+          deviceState.activeAudioName = dev.name || dev.id;
+          postNative({ action: 'selectAudioDevice', id: dev.id });
+          voiceStatus.textContent = `🎤 已切换音频设备：${deviceState.activeAudioName}`;
+        }
+        updateDeviceButtonsUI();
+        closeDeviceMenu();
+      });
+
+      deviceMenuList.appendChild(row);
+    });
+  }
+
+  function openDeviceMenu(kind, anchorEl) {
+    if (srtRecording || srtPendingRecordStart) return;
+    if (deviceState.openKind === kind) {
+      closeDeviceMenu();
+      return;
+    }
+    deviceState.openKind = kind;
+    videoDeviceBtn.classList.toggle('open', kind === 'video');
+    videoSettingsBtn.classList.toggle('open', kind === 'videoSettings');
+    audioDeviceBtn.classList.toggle('open', kind === 'audio');
+    renderDeviceMenu();
+    deviceMenu.classList.add('show');
+    deviceMenu.setAttribute('aria-hidden', 'false');
+
+    const rect = anchorEl.getBoundingClientRect();
+    const menuW = Math.max(248, deviceMenu.offsetWidth || 260);
+    const maxLeft = Math.max(8, window.innerWidth - menuW - 10);
+    const left = Math.max(8, Math.min(rect.left, maxLeft));
+    const top = Math.min(window.innerHeight - 120, rect.bottom + 6);
+    deviceMenu.style.left = `${Math.round(left)}px`;
+    deviceMenu.style.top = `${Math.round(top)}px`;
+
+    postNative({ action: 'listDevices' });
+  }
+
+  videoDeviceBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openDeviceMenu('video', videoDeviceBtn);
+  });
+  videoSettingsBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openDeviceMenu('videoSettings', videoSettingsBtn);
+  });
+  audioDeviceBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openDeviceMenu('audio', audioDeviceBtn);
+  });
+  deviceRefreshBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    postNative({ action: 'listDevices' });
+  });
+  document.addEventListener('mousedown', (e) => {
+    if (!deviceState.openKind) return;
+    if (e.target.closest('#deviceMenu, #videoDeviceBtn, #videoSettingsBtn, #audioDeviceBtn')) return;
+    closeDeviceMenu();
+  });
+
+  window.onDevicesUpdated = function(info) {
+    if (!info) return;
+    deviceState.videoDevices = Array.isArray(info.videoDevices) ? info.videoDevices : [];
+    deviceState.audioDevices = Array.isArray(info.audioDevices) ? info.audioDevices : [];
+    deviceState.selectedVideoId = info.selectedVideoId || '';
+    deviceState.selectedAudioId = info.selectedAudioId || '';
+    deviceState.activeCameraName = info.activeCameraName || '';
+    deviceState.activeAudioName = info.activeAudioName || '';
+    if (Array.isArray(info.videoResolutions)) {
+      deviceState.videoResolutions = info.videoResolutions;
+    }
+    if (typeof info.selectedResolutionKey === 'string') {
+      deviceState.selectedResolutionKey = info.selectedResolutionKey;
+    }
+    if (typeof info.selectedResolutionShort === 'string') {
+      deviceState.selectedResolutionShort = info.selectedResolutionShort;
+    }
+    if (typeof info.selectedFps === 'number' && info.selectedFps > 0) {
+      deviceState.selectedFps = info.selectedFps;
+    }
+    if (Array.isArray(info.fpsOptions)) {
+      deviceState.fpsOptions = info.fpsOptions;
+    }
+    if (typeof info.previewMirrored === 'boolean') {
+      deviceState.previewMirrored = info.previewMirrored;
+    }
+    deviceState.actualActiveLabel = typeof info.actualActiveLabel === 'string' ? info.actualActiveLabel : '';
+    deviceState.appleBackgroundEnabled = Boolean(info.appleBackgroundEnabled);
+    deviceState.applePortraitEnabled = Boolean(info.applePortraitEnabled);
+    deviceState.appleStudioLightEnabled = Boolean(info.appleStudioLightEnabled);
+    updateDeviceButtonsUI();
+    if (deviceState.openKind) {
+      renderDeviceMenu();
+    }
+  };
+
+  function populateExportFormats(mediaType) {
+    exportFormatPills.innerHTML = '';
+    const options = (mediaType === 'video')
+      ? [
+          { value: 'mp4', label: 'MP4' },
+          { value: 'mov', label: 'MOV' },
+          { value: 'm4a', label: 'M4A音轨' },
+          { value: 'wav', label: 'WAV音轨' }
+        ]
+      : [
+          { value: 'wav', label: 'WAV' },
+          { value: 'm4a', label: 'M4A' },
+          { value: 'mp3', label: 'MP3' }
+        ];
+    selectedExportFormat = options[0].value;
+    options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fmt-pill' + (idx === 0 ? ' active' : '');
+      btn.textContent = opt.label;
+      btn.dataset.fmt = opt.value;
+      btn.addEventListener('click', () => {
+        selectedExportFormat = opt.value;
+        exportFormatPills.querySelectorAll('.fmt-pill').forEach((el) => {
+          el.classList.toggle('active', el.dataset.fmt === selectedExportFormat);
+        });
+      });
+      exportFormatPills.appendChild(btn);
+    });
+  }
+
+  function startSrtRecording() {
+    if (srtRecording || srtPendingRecordStart) return;
+    if (mode === 'srt' && srtCues.length === 0) return;
+    closeDeviceMenu();
+
+    // In plain-text mode, always auto-scroll at configured speed once recording starts.
+    resumeUniformScrollOnRec = (mode === 'text');
+    setSrtPlaying(false);
+    setPlaying(false);
+    if (voiceActive) postNative({ action: 'toggleVoice', value: false });
+    savedBanner.classList.remove('show');
+    srtStopping = false;
+
+    if (mode === 'srt' && srtTimeSec >= srtDurationSec - 0.5) {
+      srtTimeSec = 0;
+      srtLastScrolledIdx = -1;
+      updateSrtTimelineUI(true);
+    }
+
+    const kindLabel = captureKind === 'video' ? '录像' : '录音';
+    srtPendingRecordStart = true;
+    voiceStatus.textContent = `⏳ 倒计时准备${kindLabel}...`;
+    runCountdown(() => {
+      srtPendingRecordStart = false;
+      postNative({
+        action: 'startRecording',
+        srtPath: srtFilePath || '',
+        mediaType: captureKind
+      });
+    });
+  }
+
+  function stopSrtRecording(isAutoEnd = false) {
+    cancelCountdown();
+    setSrtPlaying(false);
+    if (mode === 'text' && playing) {
+      setPlaying(false);
+    }
+    resumeUniformScrollOnRec = false;
+    if (srtRecording && !srtStopping) {
+      srtStopping = true;
+      srtRecBtn.disabled = true;
+      srtRecBtn.textContent = '⏳ 保存中...';
+      const label = captureKind === 'video' ? '录像' : '录音';
+      voiceStatus.textContent = isAutoEnd
+        ? `⏳ 时间轨结束，正在自动保存${label}...`
+        : `⏳ 正在保存${label}...`;
+      postNative({ action: 'stopRecording' });
+    }
+  }
+
+  capAudioBtn.addEventListener('click', () => setCaptureKind('audio'));
+  capVideoBtn.addEventListener('click', () => setCaptureKind('video'));
+  camPreviewBtn.addEventListener('click', () => {
+    camPreviewOn = !camPreviewOn;
+    refreshCaptureButtons();
+    postNative({ action: 'setCameraPreview', visible: camPreviewOn });
+  });
+
+  importSrtBtn.addEventListener('click', () => {
+    postNative({ action: 'pickSrt' });
+  });
+
+  srtRecBtn.addEventListener('click', () => {
+    if (srtRecording || srtPendingRecordStart) {
+      stopSrtRecording();
+    } else {
+      startSrtRecording();
+    }
+  });
+
+  srtPlayBtn.addEventListener('click', () => {
+    if (srtRecording) return;
+    if (srtPlaying) {
+      setSrtPlaying(false);
+    } else {
+      if (srtTimeSec >= srtDurationSec - 0.2) {
+        srtTimeSec = 0;
+        srtLastScrolledIdx = -1;
+        updateSrtTimelineUI(true);
+      }
+      setSrtPlaying(true);
+    }
+  });
+
+  srtResetBtn.addEventListener('click', () => {
+    if (srtRecording) return;
+    cancelCountdown();
+    setSrtPlaying(false);
+    srtTimeSec = 0;
+    srtLastScrolledIdx = -1;
+    updateSrtTimelineUI(true);
+  });
+
+  srtScrub.addEventListener('input', (e) => {
+    if (srtRecording) return;
+    srtTimeSec = Number(e.target.value) || 0;
+    srtLastScrolledIdx = -1;
+    updateSrtTimelineUI(true);
+  });
+
+  srtToPlainBtn.addEventListener('click', convertSrtToPlainTextMode);
+  backToSrtBtn.addEventListener('click', reopenSrtTimelineMode);
+  srtExitBtn.addEventListener('click', exitSrtMode);
+
+  dismissBannerBtn.addEventListener('click', () => {
+    savedBanner.classList.remove('show');
+  });
+
+  revealRecBtn.addEventListener('click', () => {
+    const target = lastRevealPath || lastSavedRecPath;
+    if (target) postNative({ action: 'revealFile', path: target });
+  });
+  exportRecBtn.addEventListener('click', () => {
+    if (!lastSavedRecPath) return;
+    const fmt = selectedExportFormat || (lastSavedMediaType === 'video' ? 'mp4' : 'wav');
+    postNative({ action: 'exportRecording', path: lastSavedRecPath, format: fmt });
+  });
+
+  window.onSrtLoaded = function(info) {
+    enterSrtMode(info || {});
+  };
+
+  window.onSrtError = function(msg) {
+    voiceStatus.textContent = `⚠️ ${msg}`;
+  };
+
+  window.onCameraState = function(info) {
+    if (info && info.ready) {
+      const cam = info.cameraName || deviceState.activeCameraName || '摄像头';
+      deviceState.activeCameraName = cam;
+      updateDeviceButtonsUI();
+      voiceStatus.textContent = `📷 已连接摄像头：${cam}`;
+    } else if (info && info.status) {
+      voiceStatus.textContent = `⚠️ ${info.status}`;
+    }
+  };
+
+  window.onRecordState = function(info) {
+    const rec = Boolean(info && info.recording);
+    const mType = (info && info.mediaType) || captureKind;
+    srtRecording = rec;
+    srtStopping = false;
+    srtRecBtn.disabled = false;
+    srtRecBtn.classList.toggle('recording', rec);
+    recMeter.classList.toggle('active', rec);
+    recElapsed.classList.toggle('active', rec && mode !== 'srt');
+    capAudioBtn.disabled = rec;
+    capVideoBtn.disabled = rec;
+    videoDeviceBtn.disabled = rec;
+    videoSettingsBtn.disabled = rec;
+    audioDeviceBtn.disabled = rec;
+    srtPlayBtn.disabled = rec;
+    srtResetBtn.disabled = rec;
+    srtScrub.disabled = rec;
+    if (rec) closeDeviceMenu();
+    refreshCaptureButtons();
+
+    if (rec) {
+      recStartedAtMs = performance.now();
+      savedBanner.classList.remove('show');
+      if (mode === 'srt') {
+        setSrtPlaying(true);
+        voiceStatus.textContent = (info && info.status) || '🔴 正在按时间轨录制...';
+      } else {
+        if (resumeUniformScrollOnRec) {
+          resumeUniformScrollOnRec = false;
+          setPlaying(true);
+          voiceStatus.textContent = `${(info && info.status) || '🔴 正在录制'} · 已自动联动匀速滚动 · Space 暂停/继续 · ↑↓ 调速`;
+        } else {
+          voiceStatus.textContent = `${(info && info.status) || '🔴 正在录制'} · Space 开始/暂停匀速滚动 · ↑↓ 调速`;
+        }
+      }
+    } else {
+      recStartedAtMs = 0;
+      resumeUniformScrollOnRec = false;
+      recMeterFill.style.width = '0%';
+      setSrtPlaying(false);
+      if (mode === 'text' && playing) {
+        setPlaying(false);
+      }
+      if (info && info.saved && info.path) {
+        lastSavedRecPath = info.path;
+        lastRevealPath = info.path;
+        lastSavedMediaType = mType;
+        populateExportFormats(mType);
+        const durTxt = info.durationSec ? ` (${Number(info.durationSec).toFixed(1)}s)` : '';
+        const label = mType === 'video' ? '录像' : '录音';
+        const msg = info.error
+          ? `${info.status || '⚠️ 录制异常中断'} · 已保留前${durTxt}`
+          : `✅ 已自动保存${label}：${info.fileName}${durTxt}`;
+        voiceStatus.textContent = msg;
+        savedBannerInfo.textContent = msg;
+        savedBannerInfo.title = info.path;
+        savedBanner.classList.add('show');
+      } else if (info && info.status) {
+        voiceStatus.textContent = info.status.startsWith('⚠️') ? info.status : `⚠️ ${info.status}`;
+      }
+    }
+  };
+
+  window.onRecordLevel = function(level) {
+    if (!srtRecording) return;
+    const pct = Math.max(4, Math.min(100, Math.round(Number(level || 0) * 100)));
+    recMeterFill.style.width = `${pct}%`;
+  };
+
+  window.onExportState = function(info) {
+    if (!info) return;
+    exportRecBtn.disabled = Boolean(info.exporting);
+    if (info.status) {
+      voiceStatus.textContent = info.status;
+    }
+    if (info.ok && info.path) {
+      lastRevealPath = info.path;
+    }
+  };
+
+  refreshCaptureButtons();
+
   window.addEventListener('keydown', (e) => {
+    if (deviceState.openKind && e.key === 'Escape') {
+      e.preventDefault();
+      closeDeviceMenu();
+      return;
+    }
     if (editorOverlay.style.display === 'flex') {
       if (e.key === 'Escape') editorOverlay.style.display = 'none';
       return;
     }
-    if (e.key === 'v' || e.key === 'V') {
+    if (mode === 'srt') {
+      if (e.key === 't' || e.key === 'T') {
+        e.preventDefault();
+        if (srtRecording || srtPendingRecordStart) stopSrtRecording(); else startSrtRecording();
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        if (srtRecording || srtPendingRecordStart) {
+          stopSrtRecording();
+        } else {
+          setSrtPlaying(!srtPlaying);
+        }
+      } else if (e.key === 'r' || e.key === 'R') {
+        if (!srtRecording) {
+          e.preventDefault();
+          cancelCountdown();
+          setSrtPlaying(false);
+          srtTimeSec = 0;
+          srtLastScrolledIdx = -1;
+          updateSrtTimelineUI(true);
+        }
+      } else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        setFontSize(Number(sizeRange.value) + 2);
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        setFontSize(Number(sizeRange.value) - 2);
+      }
+      return;
+    }
+    if (e.key === 't' || e.key === 'T') {
+      e.preventDefault();
+      if (srtRecording || srtPendingRecordStart) stopSrtRecording(); else startSrtRecording();
+    } else if (e.key === 'v' || e.key === 'V') {
       e.preventDefault();
       toggleVoiceMode();
     } else if (e.code === 'Space') {
